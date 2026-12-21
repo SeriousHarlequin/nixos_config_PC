@@ -1,0 +1,41 @@
+// Outputs are matched by "make model serial" (from `niri msg outputs`) rather than
+// by connector name (DP-1, ...), so the setup survives plugging a cable into another port.
+// See https://niri-wm.github.io/niri/Configuration:-Outputs
+//
+// Positions are in logical pixels. A rotated output swaps width and height,
+// so the Fujitsu (1680x1050) takes up 1050x1680.
+//
+//              x=1050
+//              +---------------+
+//              |     HDMI      |  y=0
+//   x=0        |   2560x1440   |
+//   +------+   +---------------+
+//   |      |   |     Main      |  y=1440
+//   | Fuji |   |   2560x1440   |
+//   | tsu  |   |               |
+//   +------+   +---------------+
+//   y=1200 (bottom edges aligned with Main)
+
+// Main monitor (DP-2): 144 Hz panel, niri defaults to 60 Hz otherwise.
+output "HKC OVERSEAS LIMITED 27E6QC 0000000000001" {
+    mode "2560x1440@143.995"
+    scale 1
+    position x=1050 y=1440
+    focus-at-startup
+}
+
+// On top of Main (HDMI-A-1).
+output "PNP(MEB) MD22322 V720LWD01330" {
+    mode "2560x1440@59.951"
+    scale 1
+    position x=1050 y=0
+}
+
+// Left of Main, rotated (DP-1). Transform rotates counter-clockwise;
+// if the picture is upside down, use "270" instead.
+output "Fujitsu Siemens Computers GmbH B22W-6 LED YV3U160485" {
+    mode "1680x1050@59.954"
+    scale 1
+    transform "90"
+    position x=0 y=1200
+}

@@ -6,6 +6,7 @@
   imports =
     [
       ./hardware-configuration.nix
+      ./displays.nix
       ../../users/fabian
       ../../modules/nixos
     ];

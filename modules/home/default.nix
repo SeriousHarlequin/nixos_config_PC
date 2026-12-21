@@ -3,5 +3,6 @@
   imports = [
     ./neovim.nix
     ./noctalia.nix
+    ./alacritty.nix
   ];
 }
