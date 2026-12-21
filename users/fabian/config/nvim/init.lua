@@ -728,12 +728,17 @@ do
     end,
   })
 
+  -- nixd evaluates these Nix expressions to learn about packages and options.
+  -- Built from the dotfiles location and the hostname, so nothing user- or host-specific is hardcoded.
+  local flake = 'builtins.getFlake "' .. vim.fn.expand '~/.dotfiles' .. '"'
+  local host = vim.fn.hostname()
+
   -- Enable the following language servers
-  --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
+  --  Feel free to add/remove any LSPs that you want here. The servers themselves are installed by Nix
+  --  (programs.neovim.extraPackages in modules/home/neovim.nix), not automatically.
   --  See `:help lsp-config` for information about keys and how to configure
   ---@type table<string, vim.lsp.Config>
   local servers = {
-    -- clangd = {},
     -- gopls = {},
     -- pyright = {},
     -- tsc = {},
@@ -742,9 +747,23 @@ do
     --    https://github.com/mrcjkb/rustaceanvim
     --
     -- But for many setups, the LSP (`rust_analyzer`) will work just fine
-    -- rust_analyzer = {},
+    rust_analyzer = {},
 
-    nixd = {},
+    -- Language servers below come from Nix (programs.neovim.extraPackages), not Mason.
+    clangd = {},
+    jdtls = {},
+
+    nixd = {                 -- 1. Neovim: the configuration for the "nixd" server
+      settings = {           -- 2. Neovim: everything in here is sent to the server as-is
+        nixd = {             -- 3. nixd: the section the server reads its settings from
+          nixpkgs = { expr = 'import (' .. flake .. ').inputs.nixpkgs { }' },
+          options = {
+            nixos = { expr = '(' .. flake .. ').nixosConfigurations.' .. host .. '.options' },
+            home_manager = { expr = '(' .. flake .. ').nixosConfigurations.' .. host .. '.options.home-manager.users.type.getSubOptions [ ]' },
+          },
+        },
+      },
+    },
 
     stylua = {}, -- Used to format Lua code
 
@@ -927,7 +946,7 @@ do
   vim.pack.add { { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' } }
 
   -- Ensure basic parsers are installed
-  local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc', 'nix' }
+  local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc', 'nix', 'cpp', 'rust', 'java' }
   require('nvim-treesitter').install(parsers)
 
   ---@param buf integer

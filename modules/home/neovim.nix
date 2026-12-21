@@ -21,6 +21,9 @@
       rustfmt
       lua-language-server
       stylua
+      clang-tools # clangd + clang-format
+      rust-analyzer
+      jdt-language-server # jdtls
     ];
   };
 }
