@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 {
 
   imports = [
@@ -7,5 +7,8 @@
 
   home.stateVersion = "26.11";
 
-  xdg.configFile."niri/config.kdl".source = ./niri.kdl;
+  xdg.configFile."niri/config.kdl".source = ./config/niri.kdl;
+
+  # necessary for using the nvim package manager
+  xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/users/fabian/config/nvim";
 }

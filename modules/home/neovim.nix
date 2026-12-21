@@ -6,6 +6,7 @@
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
+    sideloadInitLua = true;
 
     extraPackages = with pkgs; [
       git
@@ -17,6 +18,7 @@
       wl-clipboard
       nixd
       nixfmt
+      rustfmt
       lua-language-server
       stylua
     ];

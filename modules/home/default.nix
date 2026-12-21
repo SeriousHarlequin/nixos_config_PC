@@ -2,5 +2,6 @@
 {
   imports = [
     ./neovim.nix
+    ./noctalia.nix
   ];
 }
