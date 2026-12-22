@@ -10,6 +10,10 @@
     noctalia = {
       url = "github:noctalia-dev/noctalia";
     };
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { nixpkgs, home-manager, ... } @ inputs:

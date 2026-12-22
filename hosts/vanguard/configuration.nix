@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 {
   networking.hostName = "vanguard";
@@ -22,6 +22,7 @@
     alacritty
     firefox
     git
+    nautilus
     claude-code
   ];
 

@@ -1,5 +1,6 @@
-{ config, ... }:
+{ config, lib, ... }:
 {
+  programs.alacritty.settings.terminal.shell.program = lib.getExe config.programs.zsh.package;
 
   imports = [
     ../../modules/home

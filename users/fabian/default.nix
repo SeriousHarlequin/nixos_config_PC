@@ -3,7 +3,7 @@
   users.users = {
     "fabian" = {
       isNormalUser = true;
-      description = "default user";
+      description = "Fabian";
       extraGroups = [ "networkmanager" "wheel" ];
     };
   };
