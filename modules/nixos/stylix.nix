@@ -38,7 +38,7 @@
     };
 
     # Mouse cursor for all apps (GTK, Qt, X11 apps, the login screen).
-    # niri's own cursor is set from these values in modules/home/niri.nix.
+    # niri's own cursor is set from these values in modules/home/niriStyling.nix.
     # Themes in this package: Bibata-Modern-{Classic,Ice,Amber} (rounded),
     # Bibata-Original-* (sharp); Classic = black, Ice = white.
     cursor = {

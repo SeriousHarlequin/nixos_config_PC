@@ -1,6 +1,8 @@
-{ ... }:
+{ pkgs, ... }:
 {
   programs.niri.enable = true;
+
+  environment.systemPackages = [ pkgs.xwayland-satellite ];
 
   nix.settings = {
     extra-substituters = [ "https://noctalia.cachix.org" ];
@@ -8,4 +10,6 @@
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWp0xNFQsBRglJzxWPp3dkU4="
     ];
   };
+
+  services.gvfs.enable = true;
 }

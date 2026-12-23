@@ -4,9 +4,12 @@
     ./neovim.nix
     ./noctalia.nix
     ./alacritty.nix
-    ./niri.nix
+    ./niriStyling.nix
     ./zsh.nix
     ./starship.nix
     ./zoxide.nix
+    ./gaming.nix
+    ./basicAppSuite.nix
+    ./terminalApps.nix
   ];
 }

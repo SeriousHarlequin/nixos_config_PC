@@ -10,13 +10,19 @@
 # base0B green, base0D blue, base0E purple.
 { config, lib, ... }:
 let
+  cfg = config.userConfig.niriStyling;
   c = config.lib.stylix.colors.withHashtag;
   cursor = config.stylix.cursor;
 in
 {
-  config = lib.mkIf config.stylix.enable {
+  options.userConfig.niriStyling = {
+    enable = lib.mkEnableOption "niri styling from Stylix (colors and cursor)";
+  };
+
+  # Only with Stylix: without it, config.lib.stylix has no colors to use.
+  config = lib.mkIf (cfg.enable && config.stylix.enable) {
     xdg.configFile."niri/stylix.kdl".text = ''
-      // Generated from the Stylix color scheme by modules/home/niri.nix. Do not edit.
+      // Generated from the Stylix color scheme by modules/home/niriStyling.nix. Do not edit.
       layout {
           focus-ring {
               active-color "${c.base0D}"
