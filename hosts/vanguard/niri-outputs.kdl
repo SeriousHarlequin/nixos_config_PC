@@ -39,3 +39,12 @@ output "Fujitsu Siemens Computers GmbH B22W-6 LED YV3U160485" {
     transform "90"
     position x=0 y=1200
 }
+
+// TV, right of Main (HDMI-A-2). 4K at scale 2 = 1920x1080 logical, so text is as big
+// as on a 1080p screen. Only 30 Hz: the TV offers 4K@60 only on an HDMI 2.0 port with
+// its enhanced HDMI format switched on (in the TV's settings).
+output "Hisense Electric Co., Ltd. HISENSE 0x00000001" {
+    mode "3840x2160@30.000"
+    scale 2
+    position x=3610 y=1440
+}

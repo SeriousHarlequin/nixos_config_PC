@@ -14,6 +14,13 @@ in
       spotify
       karere
       thunderbird
+      libreoffice
+      # Spell checking and hyphenation. LibreOffice finds them in the user's profile
+      # (its wrapper adds every profile's share/hunspell and share/hyphen to DICPATH).
+      hunspellDicts.de_AT
+      hunspellDicts.en_US
+      hyphenDicts.de_AT
+      hyphenDicts.en_US
     ];
   };
 
