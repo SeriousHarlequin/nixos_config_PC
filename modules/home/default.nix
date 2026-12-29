@@ -11,5 +11,6 @@
     ./gaming.nix
     ./basicAppSuite.nix
     ./terminalApps.nix
+    ./typst.nix
   ];
 }

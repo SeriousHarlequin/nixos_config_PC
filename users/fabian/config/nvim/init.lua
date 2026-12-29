@@ -743,6 +743,17 @@ do
     clangd = {},
     jdtls = {},
 
+    -- Typst. exportPdf writes the PDF next to the .typ file on every save; zathura
+    -- reloads it automatically. <leader>p opens it.
+    tinymist = {
+      settings = { exportPdf = 'onSave' },
+      on_attach = function(_, bufnr)
+        vim.keymap.set('n', '<leader>p', function()
+          vim.fn.jobstart({ 'zathura', vim.fn.expand '%:p:r' .. '.pdf' }, { detach = true })
+        end, { desc = 'Open [P]DF of this Typst file', buf = bufnr })
+      end,
+    },
+
     nixd = {                 -- 1. Neovim: the configuration for the "nixd" server
       settings = {           -- 2. Neovim: everything in here is sent to the server as-is
         nixd = {             -- 3. nixd: the section the server reads its settings from
@@ -829,6 +840,7 @@ do
     formatters_by_ft = {
       nix = { 'nixfmt' },
       rust = { 'rustfmt' },
+      typst = { 'typstyle' },
       -- Conform can also run multiple formatters sequentially
       -- python = { "isort", "black" },
       --
@@ -936,7 +948,7 @@ do
   vim.pack.add { { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' } }
 
   -- Ensure basic parsers are installed
-  local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc', 'nix', 'cpp', 'rust', 'java' }
+  local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc', 'nix', 'cpp', 'rust', 'java', 'typst' }
   require('nvim-treesitter').install(parsers)
 
   ---@param buf integer
