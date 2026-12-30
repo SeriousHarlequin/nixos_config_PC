@@ -22,6 +22,7 @@ in
     typst.enable = true;
     javaDev.enable = true;
     git.enable = true;
+    devShells.enable = true;
   };
 
   home.stateVersion = "26.11";

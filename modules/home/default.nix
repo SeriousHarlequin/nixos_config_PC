@@ -14,5 +14,6 @@
     ./typst.nix
     ./javaDev.nix
     ./git.nix
+    ./devShells.nix
   ];
 }
