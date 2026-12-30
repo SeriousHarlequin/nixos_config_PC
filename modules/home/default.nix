@@ -13,5 +13,6 @@
     ./terminalApps.nix
     ./typst.nix
     ./javaDev.nix
+    ./git.nix
   ];
 }

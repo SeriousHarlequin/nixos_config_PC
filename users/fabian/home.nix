@@ -21,12 +21,18 @@ in
     terminalApps.enable = true;
     typst.enable = true;
     javaDev.enable = true;
+    git.enable = true;
   };
 
   home.stateVersion = "26.11";
 
   # Where this user's dotfiles flake lives; `nh os switch` etc. use it by default.
   home.sessionVariables.NH_FLAKE = "${config.home.homeDirectory}/.dotfiles";
+
+  programs.git.settings.user = lib.mkIf enabled.git.enable {
+    name = "Fabian Schaetzschock";
+    email = "fabian@schaetzschock.at";
+  };
 
   # Personal config files. Each one only applies while the module it belongs to is enabled.
 
