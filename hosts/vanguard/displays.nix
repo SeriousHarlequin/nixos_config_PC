@@ -4,6 +4,12 @@
 # picks it up with `include optional=true "outputs.kdl"`.
 { ... }:
 {
+  # Login screen (modules/nixos/reGreet.nix): same layout, on the main monitor.
+  hostConfig.greeter = {
+    niriOutputs = ./niri-outputs.kdl;
+    output = "HKC OVERSEAS LIMITED 27E6QC 0000000000001";
+  };
+
   home-manager.sharedModules = [
     {
       xdg.configFile."niri/outputs.kdl".source = ./niri-outputs.kdl;
