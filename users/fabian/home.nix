@@ -20,6 +20,7 @@ in
     basicAppSuite.enable = true;
     terminalApps.enable = true;
     typst.enable = true;
+    javaDev.enable = true;
   };
 
   home.stateVersion = "26.11";

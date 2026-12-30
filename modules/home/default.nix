@@ -12,5 +12,6 @@
     ./basicAppSuite.nix
     ./terminalApps.nix
     ./typst.nix
+    ./javaDev.nix
   ];
 }
