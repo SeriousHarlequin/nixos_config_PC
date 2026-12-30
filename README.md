@@ -14,6 +14,8 @@ host or user switches on or off.
 | `modules/home/` | home-manager modules, each enabled per user with `userConfig.<name>.enable` |
 | `templates/` | Dev-shell templates for new projects |
 
+Adding a machine and the available modules/options: [docs/new-machine.md](docs/new-machine.md).
+
 ## Usage
 
 ```sh
