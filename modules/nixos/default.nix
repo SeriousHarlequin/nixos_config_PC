@@ -12,6 +12,7 @@
     ./nh.nix
     ./reGreet.nix
     ./gaming.nix
+    ./streamdeck.nix
     ./zsh.nix
   ];
 }

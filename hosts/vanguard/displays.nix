@@ -5,6 +5,10 @@
 { ... }:
 {
   home-manager.sharedModules = [
-    { xdg.configFile."niri/outputs.kdl".source = ./niri-outputs.kdl; }
+    {
+      xdg.configFile."niri/outputs.kdl".source = ./niri-outputs.kdl;
+      # Which screen is the TV; users opt in with userConfig.tvToggle.enable.
+      userConfig.tvToggle.output = "Hisense Electric Co., Ltd. HISENSE 0x00000001";
+    }
   ];
 }

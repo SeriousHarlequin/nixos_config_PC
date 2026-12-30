@@ -9,6 +9,8 @@
     ./starship.nix
     ./zoxide.nix
     ./gaming.nix
+    ./streamdeck.nix
+    ./tvToggle.nix
     ./basicAppSuite.nix
     ./terminalApps.nix
     ./typst.nix

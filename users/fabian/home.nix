@@ -17,6 +17,11 @@ in
     zoxide.enable = true;
     zsh.enable = true;
     gaming.enable = true;
+    streamdeck.enable = true;
+    tvToggle = {
+      enable = true;
+      steamBigPicture = true;
+    };
     basicAppSuite.enable = true;
     terminalApps.enable = true;
     typst.enable = true;
